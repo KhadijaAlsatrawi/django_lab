@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Genre Details</h1>
+    <p><b>Name: </b>{{genre.title}}</p>
+    <p><b>Description: </b>{{genre.description}}</p>
+
+    {% if user.is_authenticated %}
+        <a href="/genres/{{genre.id}}/update/">Update</a>
+
+        <form action="/genres/{{genre.id}}/delete/" method='POST'>
+            {% csrf_token %}
+            <button>Delete</button>
+        </form>
+    {% endif %}
+{% endblock content %}

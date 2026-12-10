@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Book Details</h1>
+    <p><b>Title: </b>{{book.title}}</p>
+    <p><b>by: </b>{{book.author}}</p>
+    <p><b>Description: </b>{{book.description}}</p>
+
+    {% if user.is_authenticated %}
+        <a href="/books/{{book.id}}/update/">Update</a>
+
+        <form action="/books/{{book.id}}/delete/">
+            {% csrf_token %}
+            <button>Delete Book</button>
+        </form>
+    {% endif %}
+{% endblock content %}

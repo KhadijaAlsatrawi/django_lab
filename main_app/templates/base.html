@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <nav>
+        <a href='/'>Home page</a>
+        <a href='/books/'>Book List</a>
+        <a href='/genres/'>Genre List</a>
+        {% if user.is_authenticated %}
+            <a href='/books/create'>Create Book</a>
+            <a href='/genres/create'>Create Genre</a>
+            <form action="/auth/logout/" method="post">
+                {% csrf_token %}
+                <button>Logout</button>
+            </form>
+        {% else %}
+            <a href='/auth/sign-up/'>Sign up</a>
+            <a href='/auth/login/'>Login</a>
+        {% endif %}
+    </nav>
+    {% block content %}{% endblock content %}
+</body>
+</html>

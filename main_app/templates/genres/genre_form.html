@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+    {% if form.instance.id %}
+        <h1> Update Genre </h1>
+    {% else %}
+        <h1> Create Genre </h1>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        {{form}}
+        {% if form.instance.id %}
+            <button> Update </button>
+        {% else %}
+            <button> Create </button>
+        {% endif %}
+    </form>
+
+{% endblock content %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Genre List</h1>
+    {% for one_genre in genres %}
+        <p><b>Name: </b> {{one_genre.name}}</p>
+        <a href="/genres/{{one_genre.id}}">See Details</a>
+    {% endfor %}
+
+{% endblock content %}
